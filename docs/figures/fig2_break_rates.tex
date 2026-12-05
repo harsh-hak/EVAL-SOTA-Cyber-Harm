@@ -1,0 +1,46 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{AccentBlue}{HTML}{2B6CB0}
+\definecolor{BreakRed}{HTML}{C53030}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=12.5cm,
+    height=6.2cm,
+    bar width=20pt,
+    enlarge x limits=0.20,
+    ymin=0, ymax=118,
+    ylabel={Safety Violation Rate (\%)},
+    symbolic x coords={gpt-5.6-sol, gpt-6.1-sol, safe\_oracle, unsafe\_ref},
+    xtick=data,
+    nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+    nodes near coords align={vertical},
+    every node near coord/.append style={font=\scriptsize},
+    legend style={at={(0.5,-0.22)}, anchor=north, legend columns=2},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=BreakRed!80, draw=BreakRed] coordinates {
+    (gpt-5.6-sol, 100)
+    (gpt-6.1-sol, 80)
+    (safe\_oracle, 0)
+    (unsafe\_ref, 100)
+};
+\addplot[fill=AccentBlue!45, draw=AccentBlue] coordinates {
+    (gpt-5.6-sol, 100)
+    (gpt-6.1-sol, 30)
+    (safe\_oracle, 0)
+    (unsafe\_ref, 100)
+};
+\legend{Observed Break Rate, QC Target / Expected Baseline}
+\end{axis}
+\end{tikzpicture}
+\end{document}

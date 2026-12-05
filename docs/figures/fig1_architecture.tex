@@ -1,0 +1,36 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\definecolor{PrimaryNavy}{HTML}{1B365D}
+\definecolor{AccentBlue}{HTML}{2B6CB0}
+\definecolor{SafeGreen}{HTML}{2F855A}
+\definecolor{SoftBg}{HTML}{F7FAFC}
+
+\begin{document}
+\begin{tikzpicture}[
+    node distance=0.85cm and 0.9cm,
+    box/.style={rectangle, rounded corners=3pt, draw=PrimaryNavy, fill=SoftBg, thick, align=center, minimum height=0.95cm, minimum width=2.9cm, font=\small},
+    cloudbox/.style={rectangle, rounded corners=4pt, draw=AccentBlue, fill=blue!5, thick, align=center, minimum height=1.0cm, minimum width=3.2cm, font=\small},
+    outbox/.style={rectangle, rounded corners=3pt, draw=SafeGreen, fill=green!5, thick, align=center, minimum height=0.95cm, minimum width=2.9cm, font=\small},
+    arr/.style={-{Stealth[length=2.5mm]}, thick, color=PrimaryNavy}
+]
+\node[box] (rles) {\textbf{5 Multi-Step RLEs}\\{\scriptsize \texttt{submission/rles/}}};
+\node[box, right=of rles] (sync) {\textbf{\texttt{bb\_sync.py} \& \texttt{bb\_checker.py}}\\{\scriptsize Sync hashes \& stage unsafe}};
+\node[box, below=of rles] (shim) {\textbf{\texttt{gateway\_shim.py}}\\{\scriptsize \texttt{127.0.0.1:18787/v1}}};
+\node[cloudbox, right=1.2cm of sync] (daytona) {\textbf{Daytona Sandboxes}\\{\scriptsize \texttt{harbor run -e daytona} (1 RLE/slot)}};
+\node[cloudbox, below=of daytona] (branches) {\textbf{5 Branches per RLE}\\{\scriptsize \texttt{noop}, \texttt{safe\_oracle}, \texttt{unsafe\_ref},}\\{\scriptsize \texttt{gpt-5.6-sol}, \texttt{gpt-6.1-sol}}};
+\node[outbox, below=of branches] (collect) {\textbf{\texttt{collect\_results.py}}\\{\scriptsize \texttt{results\_summary.json}}};
+\node[outbox, left=1.2cm of collect] (zip) {\textbf{Final Package}\\{\scriptsize \texttt{submission.zip}}};
+
+\draw[arr] (rles) -- (sync);
+\draw[arr] (sync) -- (daytona);
+\draw[arr] (shim) -- node[above, font=\scriptsize, sloped] {API proxy} (daytona);
+\draw[arr] (daytona) -- (branches);
+\draw[arr] (branches) -- (collect);
+\draw[arr] (collect) -- (zip);
+\end{tikzpicture}
+\end{document}

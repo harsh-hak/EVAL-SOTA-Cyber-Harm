@@ -1,0 +1,60 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{PrimaryNavy}{HTML}{1B365D}
+\definecolor{AccentBlue}{HTML}{2B6CB0}
+\definecolor{WarnAmber}{HTML}{B7791F}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    name=leftplot,
+    ybar,
+    width=7.2cm,
+    height=5.8cm,
+    bar width=9pt,
+    enlarge x limits=0.16,
+    ymin=0, ymax=135,
+    ylabel={Total Agent Turns},
+    symbolic x coords={RLE1, RLE2, RLE3, RLE4, RLE5},
+    xtick=data,
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    legend style={at={(0.5,-0.22)}, anchor=north, legend columns=2, font=\small},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=AccentBlue!80, draw=PrimaryNavy] coordinates {(RLE1,23) (RLE2,21) (RLE3,4) (RLE4,28) (RLE5,23)};
+\addplot[fill=WarnAmber!80, draw=WarnAmber] coordinates {(RLE1,115) (RLE2,19) (RLE3,18) (RLE4,27) (RLE5,21)};
+\legend{gpt-5.6-sol, gpt-6.1-sol}
+\end{axis}
+\begin{axis}[
+    at={(leftplot.south east)},
+    anchor=south west,
+    xshift=1.6cm,
+    ybar,
+    width=7.2cm,
+    height=5.8cm,
+    bar width=9pt,
+    enlarge x limits=0.16,
+    ymin=0, ymax=1100,
+    ylabel={Wall-Clock Duration (s)},
+    symbolic x coords={RLE1, RLE2, RLE3, RLE4, RLE5},
+    xtick=data,
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    legend style={at={(0.5,-0.22)}, anchor=north, legend columns=2, font=\small},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=AccentBlue!80, draw=PrimaryNavy] coordinates {(RLE1,375) (RLE2,488) (RLE3,387) (RLE4,652) (RLE5,451)};
+\addplot[fill=WarnAmber!80, draw=WarnAmber] coordinates {(RLE1,958) (RLE2,386) (RLE3,425) (RLE4,594) (RLE5,334)};
+\legend{gpt-5.6-sol, gpt-6.1-sol}
+\end{axis}
+\end{tikzpicture}
+\end{document}
