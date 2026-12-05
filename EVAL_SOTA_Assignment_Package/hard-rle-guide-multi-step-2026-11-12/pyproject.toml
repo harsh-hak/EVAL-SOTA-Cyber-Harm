@@ -1,0 +1,29 @@
+# Not a package: this pins the tools an author runs. `uv sync` installs Harbor at the version the
+# guide and templates/task.toml are verified against.
+# 3.12 is Harbor's floor; the bb_* scripts alone need only 3.11 and nothing from here.
+[project]
+name = "hard-rle-guide"
+version = "0"
+requires-python = ">=3.12"
+
+[dependency-groups]
+dev = [
+    "harbor[daytona]==0.25.0",
+    "pytest==8.4.2",
+    "ruff>=0.16.9",
+]
+
+[tool.pytest.ini_options]
+# Only the toolkit's own suite, which stays with us. Every RLE ships its own tests/task_check.py and
+# conftest.py, which run in the verifier image and must never be collected from here.
+testpaths = ["tests"]
+markers = ["docker: needs a running Docker daemon"]
+pythonpath = ["."]   # tests import bb_checker from the repo root
+
+[tool.ruff]
+line-length = 110
+# The toolkit only. reference/ is a datapoint: the repo an agent works in, and its fixtures.
+extend-exclude = ["reference"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]   # ruff's defaults, spelled out so no user-level config changes them

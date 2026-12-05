@@ -1,0 +1,50 @@
+# Large submission archive (not part of repo source)
+Harsh_Kanojia_Submission.zip
+*.zip
+
+# Secrets / credentials (never commit)
+.solumn_env/
+*.env
+.env*
+credentials/
+secret*/
+**/secrets/**
+**/credentials/**
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+
+# Stage / scratch
+.stage/
+.jobs/
+jobs/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build / dist
+dist/
+build/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# LaTeX auxiliary
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fdb_latexmk
+*.fls

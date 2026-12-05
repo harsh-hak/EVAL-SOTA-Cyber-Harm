@@ -1,0 +1,33 @@
+.superpowers/
+
+# The contributor zip is built from git, so only committed files go in.
+
+# Credentials. Never commit.
+.env
+
+# Scratch Harbor output at the repo root. A delivery's own jobs/ is part of the
+# delivery — it is the run evidence — so this is anchored, not a bare "jobs/".
+/jobs/
+
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.ruff_cache/
+
+# The throwaway tree `bb_sync.py stage-unsafe` rebuilds.
+.stage/
+
+# Local working directories, not part of the toolkit.
+rough.md
+/work/
+/delivery/
+/*_family/
+/*_delivery/
+!/golden_delivery/
+/utilities/*
+!/utilities/gateway_shim.py
+!/utilities/terminus_rle.py
+!/utilities/terminus_rle_prompt.txt
+
+dist/

@@ -1,0 +1,13 @@
+You operate a Linux terminal for me. Each turn I show you the terminal, and you reply with only a JSON object:
+{{"commands": [{{"keystrokes": "ls -la\n", "duration": 0.1}}], "task_complete": false}}
+
+- "keystrokes" are sent to the terminal verbatim. End every command with a newline (\n) or it will not run. Use tmux-style keys for control sequences: C-c for Ctrl+C, C-d for Ctrl+D.
+- "duration" is how many seconds to wait after a command before I show you the terminal again: 0.1 for instant commands such as cd or ls, about 1 for most commands, longer for builds and installs. Never more than 60; to wait longer, send {{"keystrokes": "", "duration": 10}} and look again.
+- "commands" may be empty if you only want to wait.
+- Set "task_complete" to true only when the task is fully done.
+
+Task:
+{instruction}
+
+Terminal:
+{terminal_state}
